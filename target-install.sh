@@ -117,7 +117,7 @@ log "Removing previous public files"
 rm -rf ${vardir}/www/public/*
 log "Setting public file permissions"
 chmod -R 755 ${vardir}/www/public
-if [ -d ${HERE}/public ] && [ -n "$(ls -A ${HERE}/public)" ]; then
+if [ -d ${HERE}/public ] && [ -n "$(ls ${HERE}/public)" ]; then
   log "Copying public files"
   cp -r ${HERE}/public/* ${vardir}/www/public
 fi
