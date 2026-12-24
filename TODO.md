@@ -13,3 +13,11 @@
 ## task3
 - [x] update readme and mention all bundle.sh and deploy.sh arguments,
   options and flags with example.
+
+## task4
+- [x] update the target-install.sh
+- [x] after creating unix user, create an `.inputrc` file inside the user's home
+  directory with these content:
+```
+set editing-mode vi
+```

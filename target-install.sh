@@ -52,6 +52,8 @@ install -D -m 600 ${HERE}/.vars /etc/yhttp-deploy/${instance}.vars
 if [ ! -d "/home/${user}" ]; then
   log "Creating system user: ${user}"
   adduser --disabled-password --gecos '' ${user} 
+  printf 'set editing-mode vi\n' > "/home/${user}/.inputrc"
+  chown "${user}:${user}" "/home/${user}/.inputrc"
   if [ "${no_database}" != "true" ]; then
     log "Creating PostgreSQL user: ${user}"
     echo "CREATE USER ${user} WITH CREATEDB" | sudo -u postgres psql
